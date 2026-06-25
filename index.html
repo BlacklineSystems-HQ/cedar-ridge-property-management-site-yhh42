@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedar Ridge Property Management — property management | Modesto, CA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --color-bg:           #0d1117;
+  --color-surface:      #131a24;
+  --color-surface-2:    #1a2333;
+  --color-surface-3:    #1f2b3e;
+  --color-border:       #243044;
+  --color-border-light: #2e3d56;
+
+  --color-text:         #eef1f5;
+  --color-text-muted:   #8fa0b8;
+  --color-text-subtle:  #566880;
+
+  --color-accent:       #2e7dd1;
+  --color-accent-dark:  #1f64b0;
+  --color-accent-glow:  rgba(46, 125, 209, 0.18);
+
+  --color-star:         #f0a500;
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.35);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+
+  --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 6rem;
+
+  --max-width: 1200px;
+  --header-h:  72px;
+
+  --transition: 0.22s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================================
+   TYPOGRAPHY SCALE
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
+
+p {
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+/* ============================================================
+   SHARED LAYOUT
+   ============================================================ */
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-3xl);
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  margin-bottom: var(--space-md);
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.65rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition), box-shadow var(--transition),
+              transform var(--transition);
+  white-space: nowrap;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-light);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+}
+
+/* ============================================================
+   PHOTO PLACEHOLDER
+   ============================================================ */
+.photo-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--color-surface-2) 0%,
+    var(--color-surface-3) 50%,
+    #162030 100%
+  );
+  border: 1px solid var(--color-border);
+}
+
+.photo-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(46, 125, 209, 0.06) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.photo-placeholder span {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  text-align: center;
+  padding: var(--space-md);
+  line-height: 1.5;
+}
+
+.hero-placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-card-image .photo-placeholder {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-bottom: none;
+}
+
+.gallery-item .photo-placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(13, 17, 23, 0.93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.header-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--color-text-subtle);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.header-nav {
+  flex: 1;
+  display: none;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  outline: none;
+}
+
+.nav-link--cta {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+}
+
+.nav-link--cta:hover,
+.nav-link--cta:focus-visible {
+  background: var(--color-accent-dark);
+  color: #fff;
+}
+
+.header-call {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  flex-shrink: 0;
+  transition: color var(--transition);
+  margin-left: auto;
+}
+
+.header-call:hover {
+  color: var(--color-accent);
+}
+
+.header-call-icon {
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+.header-call-number {
+  display: none;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  padding: var(--space-3xl) 0 var(--space-4xl);
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(46, 125, 209, 0.09) 0%,
+    transparent 70%
+  ),
+  var(--color-bg);
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-star);
+  letter-spacing: 0.02em;
+}
+
+.hero-headline {
+  max-width: 14ch;
+}
+
+.hero-subhead {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 56ch;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hero-trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero-trust-item {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.hero-visual {
+  width: 100%;
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services {
+  padding: var(--space-4xl) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.service-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition), box-shadow var(--transition),
+              transform var(--transition);
+}
+
+.service-card:hover {
+  border-color: var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.service-card-image {
+  flex-shrink: 0;
+}
+
+.service-card-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.service-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.service-card-desc {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.01em;
+  margin-top: var(--space-xs);
+  transition: gap var(--transition), opacity var(--transition);
+  gap: 0.25rem;
+}
+
+.service-card-link:hover {
+  opacity: 0.8;
+  gap: 0.45rem;
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery {
+  padding: var(--space-4xl) 0;
+  background: var(--color-bg);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.gallery-item:hover {
+  transform: scale(1.015);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+.reviews {
+  padding: var(--space-4xl) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.review-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: border-color var(--transition), box-shadow var(--transition),
+              transform var(--transition);
+}
+
+.review-card:hover {
+  border-color: var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.review-stars {
+  color: var(--color-star);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  flex: 1;
+}
+
+.review-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: var(--space-xs);
+}
+
+.review-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.review-location {
+  font-size: 0.8rem;
+  color: var(--color-text-subtle);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about {
+  padding: var(--space-4xl) 0;
+  background: var(--color-bg);
+}
+
+.about-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.about-content h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+
+.about-content p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.about-stat {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.about-stat-value {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.about-stat-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.about-visual {
+  width: 100%;
+}
+
+.about-placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   CONTACT / FORM
+   ============================================================ */
+.contact {
+  padding: var(--space-4xl) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.contact-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.contact-info h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+
+.contact-info p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.contact-detail-icon {
+  color: var(--color-accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.contact-form-wrap {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text);
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 0.72rem 1rem;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition),
+              background var(--transition);
+  outline: none;
+  min-height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238fa0b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.65;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--color-accent);
+  background: var(--color-surface-3);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+  border-color: var(--color-border-light);
+}
+
+.form-submit {
+  margin-top: var(--space-xs);
+  align-self: flex-start;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-2xl) 0 var(--space-xl);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 360px;
+}
+
+.footer-brand .brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  color: var(--color-text-subtle);
+  line-height: 1.65;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+}
+
+.footer-links-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-links-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-xs);
+}
+
+.footer-link {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--color-accent);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--color-text-subtle);
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET  ≥ 640px
+   ============================================================ */
+@media (min-width: 640px) {
+  .header-call-number {
+    display: inline;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — DESKTOP  ≥ 1024px
+   ============================================================ */
+@media (min-width: 1024px) {
+  .header-nav {
+    display: flex;
+  }
+
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+
+  .hero-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-visual {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .service-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3xl);
+  }
+
+  .about-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .about-visual {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contact-inner {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-3xl);
+  }
+
+  .contact-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contact-form-wrap {
+    flex: 1.4;
+    min-width: 0;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .footer-brand {
+    flex: 1;
+  }
+
+  .footer-links {
+    flex: 1.5;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — WIDE  ≥ 1280px
+</style>
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <div class="header-brand">
+      <span class="brand-name">Cedar Ridge Property Management</span>
+      <span class="brand-tagline">Modesto's Trusted Property Management Professionals</span>
+    </div>
+    <nav class="header-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link nav-link--cta">Get a Quote</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="header-call" aria-label="Contact Cedar Ridge Property Management">
+      <span class="header-call-icon" aria-hidden="true">&#9993;</span>
+      <span class="header-call-number">Request a Quote</span>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="Hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">&#11088; Modesto's Highest-Rated Property Management Firm</div>
+        <h1 class="hero-headline">Your Investment Property, Managed with Precision</h1>
+        <p class="hero-subhead">Cedar Ridge Property Management handles the day-to-day so you don't have to. Tenant screening, rent collection, maintenance coordination, and transparent owner reporting — all under one roof, right here in Modesto.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn--primary">Get Your Free Quote</a>
+          <a href="#contact" class="btn btn--secondary">
+            <span aria-hidden="true">&#9993;</span> Contact Us Today
+          </a>
+        </div>
+        <ul class="hero-trust-list" aria-label="Trust signals">
+          <li class="hero-trust-item">&#10003; Licensed &amp; Insured</li>
+          <li class="hero-trust-item">&#10003; Locally Owned</li>
+          <li class="hero-trust-item">&#10003; Modesto Area Proud</li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="photo-placeholder hero-placeholder"><span>Cedar Ridge Property Management — hero photo here</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title" id="services-heading">Full-Service Property Management</h2>
+        <p class="section-desc">From finding the right tenant to keeping your books clean — Cedar Ridge handles every aspect of managing your rental property so you can focus on what matters most to you.</p>
+      </div>
+      <div class="services-grid">
+
+        <article class="service-card" aria-label="Tenant Screening">
+          <div class="service-card-image">
+            <div class="photo-placeholder"><span>Tenant screening — client photo here</span></div>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Tenant Screening</h3>
+            <p class="service-card-desc">A bad tenant costs far more than a vacancy. We run thorough background, credit, and rental history checks on every applicant — so the person moving into your property is someone you can count on to stay, pay, and respect the space.</p>
+            <a href="#contact" class="service-card-link">Request a Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="service-card" aria-label="Rent Collection">
+          <div class="service-card-image">
+            <div class="photo-placeholder"><span>Rent collection — client photo here</span></div>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Rent Collection</h3>
+            <p class="service-card-desc">Consistent, on-time rent collection without the awkward conversations. We manage the entire payment cycle — online portals, late notices, and direct deposits to your account — so your cash flow stays predictable every month.</p>
+            <a href="#contact" class="service-card-link">Request a Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="service-card" aria-label="Maintenance Coordination">
+          <div class="service-card-image">
+            <div class="photo-placeholder"><span>Maintenance coordination — client photo here</span></div>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Maintenance Coordination</h3>
+            <p class="service-card-desc">When something breaks, tenants need a fast response and owners need a trusted vendor. We handle maintenance requests end-to-end — triaging issues, dispatching qualified contractors, and keeping repair costs reasonable and documented.</p>
+            <a href="#contact" class="service-card-link">Request a Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="service-card" aria-label="Owner Reporting">
+          <div class="service-card-image">
+            <div class="photo-placeholder"><span>Owner reporting — client photo here</span></div>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Owner Reporting</h3>
+            <p class="service-card-desc">You should always know exactly where your investment stands. We provide clear monthly statements, income and expense summaries, and year-end reporting — all accessible through your owner portal whenever you need them.</p>
+            <a href="#contact" class="service-card-link">Request a Quote &rarr;</a>
+          </div>
+        </article>
+
+        <article class="service-card service-card--wide" aria-label="Leasing &amp; Vacancy Management">
+          <div class="service-card-image">
+            <div class="photo-placeholder"><span>Leasing and vacancy management — client photo here</span></div>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Leasing &amp; Vacancy Management</h3>
+            <p class="service-card-desc">Every vacant day is lost revenue. We market your property across high-traffic rental platforms, conduct showings, prepare legally sound lease agreements, and handle move-in inspections — minimizing downtime and protecting your asset from the first day of tenancy.</p>
+            <a href="#contact" class="service-card-link">Request a Quote &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Our Portfolio</span>
+        <h2 class="section-title" id="gallery-heading">Properties We're Proud to Manage</h2>
+        <p class="section-desc">From single-family homes to multi-unit rentals, Cedar Ridge brings the same level of care and professionalism to every property in our portfolio.</p>
+      </div>
+      <div class="gallery-grid" aria-label="Photo gallery">
+        <div class="gallery-item">
+          <div class="photo-placeholder"><span>Single-family rental — Modesto exterior</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="photo-placeholder"><span>Multi-unit property — managed by Cedar Ridge</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="photo-placeholder"><span>Tenant move-in inspection — interior walkthrough</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="photo-placeholder"><span>Maintenance coordination — completed repair</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="photo-placeholder"><span>Owner reporting dashboard — portal view</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="photo-placeholder"><span>Rental property — curb appeal, Modesto</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-heading">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">What Clients Say</span>
+        <h2 class="section-title" id="reviews-heading">Trusted by Property Owners Across Modesto</h2>
+        <p class="section-desc">Our reputation is built on consistent results and honest communication. Here's what local property owners have to say about working with Cedar Ridge.</p>
+      </div>
+      <div class="reviews-grid">
+
+        <blockquote class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Cedar Ridge took over management of my rental after a frustrating experience with another company. The difference was immediate — professional communication, reliable rent deposits, and a team that actually follows through. I wish I had switched sooner."</p>
+          <footer class="review-author">
+            <span class="review-name">Robert H.</span>
+            <span class="review-location">Modesto, CA</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"The tenant screening process they use is thorough and serious. They placed a great tenant in my property within three weeks of listing. No drama, no surprises. The monthly owner reports are clear and easy to read — I always know where I stand."</p>
+          <footer class="review-author">
+            <span class="review-name">Patricia L.</span>
+            <span class="review-location">Modesto, CA</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"I own three rental units and managing them myself was consuming my weekends. Cedar Ridge took everything off my plate. Maintenance gets handled quickly, tenants are happy, and I get a clean statement every month. Worth every dollar of the management fee."</p>
+          <footer class="review-author">
+            <span class="review-name">James &amp; Susan W.</span>
+            <span class="review-location">Modesto, CA</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Had a maintenance emergency on a Friday evening and Cedar Ridge had a contractor on-site by Saturday morning. That kind of responsiveness is exactly what you need when you're not living near your rental property. Completely reliable team."</p>
+          <footer class="review-author">
+            <span class="review-name">Michael T.</span>
+            <span class="review-location">Modesto, CA</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"The leasing process was handled start to finish without me having to lift a finger. Professional photos, strong listing, qualified applicants, and a signed lease — all within two weeks of my previous tenant moving out. Impressive operation."</p>
+          <footer class="review-author">
+            <span class="review-name">Diana F.</span>
+            <span class="review-location">Modesto, CA</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Cedar Ridge manages two of my commercial units and the experience has been excellent. They communicate proactively, handle tenant issues before they escalate, and the financial reporting is detailed and accurate. I refer them to every investor I know."</p>
+          <footer class="review-author">
+            <span class="review-name">Kevin M.</span>
+            <span class="review-location">Modesto, CA</span>
+          </footer>
+        </blockquote>
+
+      </div>
+
+      <div class="reviews-cta">
+        <p class="reviews-cta-text">Join property owners across Modesto who trust Cedar Ridge with their investments.</p>
+        <a href="#contact" class="btn btn--primary">Get Your Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / TRUST BAND -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="section-inner">
+      <div class="about-inner">
+        <div class="about-content">
+          <span class="section-label">About Cedar Ridge Property Management</span>
+          <h2 class="section-title" id="about-heading">Local Ownership. Professional Standards. Real Accountability.</h2>
+          <p class="about-text">Cedar Ridge Property Management was built on a straightforward premise: property owners in Modesto deserve a management partner who communicates clearly, handles problems decisively, and treats their investment with the same care they would. Too many management companies overpromise and underdeliver — Cedar Ridge was founded to be the exception.</p>
+          <p class="about-text">We work with a focused portfolio of residential and commercial property owners throughout the Modesto area, which means every client gets genuine attention — not a ticket number in a queue. When you work with Cedar Ridge, you have a real point of contact who knows your property, knows your tenants, and is accountable to you directly.</p>
+          <div class="trust-badges" aria-label="Trust credentials">
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true">&#9646;</span>
+              <div class="trust-badge-text">
+                <strong>Licensed &amp; Insured</strong>
+                <span>Fully credentialed for your protection</span>
+              </div>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true">&#9646;</span>
+              <div class="trust-badge-text">
+                <strong>Locally Owned</strong>
+                <span>A real Modesto team, not a national franchise</span>
+              </div>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true">&#9646;</span>
+              <div class="trust-badge-text">
+                <strong>Transparent Reporting</strong>
+                <span>Clear monthly statements, every single month</span>
+              </div>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true">&#9646;</span>
+              <div class="trust-badge-text">
+                <strong>Service Area: Modesto, CA</strong>
+                <span>Residential &amp; commercial properties welcome</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual" aria-hidden="true">
+          <div class="photo-placeholder about-placeholder"><span>Cedar Ridge Property Management — team photo here</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="section-inner">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <span class="section-label">Get in Touch</span>
+          <h2 class="section-title" id="contact-heading">Request a Free Management Quote</h2>
+          <p class="contact-desc">Fill out the form and a Cedar Ridge team member will follow up promptly with a straightforward proposal tailored to your property — no pressure, no runaround. Prefer email? Reach us directly below.</p>
+          <div class="contact-direct">
+            <a href="mailto:info@cedarridgepm.com" class="contact-direct-link contact-direct-link--phone" aria-label="Email Cedar Ridge Property Management">
+              <span class="contact-direct-icon" aria-hidden="true">&#9993;</span>
+              <div class="contact-direct-text">
+                <span class="contact-direct-label">Email Us</span>
+                <span class="contact-direct-value">info@cedarridgepm.com</span>
+              </div>
+            </a>
+            <div class="contact-direct-link contact-direct-link--email">
+              <span class="contact-direct-icon" aria-hidden="true">&#128205;</span>
+              <div class="contact-direct-text">
+                <span class="contact-direct-label">Service Area</span>
+                <span class="contact-direct-value">Modesto, CA &amp; surrounding communities</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form class="contact-form" name="cedar-ridge-quote" method="POST" action="#" aria-label="Request a quote from Cedar Ridge Property Management" novalidate>
+
+            <div class="form-field">
+              <label for="full-name">Full Name</label>
+              <input class="form-input" type="text" id="full-name" name="full-name" placeholder="Your full name" required autocomplete="name" />
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Phone Number</label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="(209) 000-0000" autocomplete="tel" />
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-field">
+              <label for="service">Service Interested In</label>
+              <select class="form-select" id="service" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option value="tenant-screening">Tenant Screening</option>
+                <option value="rent-collection">Rent Collection</option>
+                <option value="maintenance-coordination">Maintenance Coordination</option>
+                <option value="owner-reporting">Owner Reporting</option>
+                <option value="leasing-vacancy">Leasing &amp; Vacancy Management</option>
+                <option value="full-service">Full-Service Property Management</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Tell Us About Your Property</label>
+              <textarea class="form-textarea" id="message" name="message" rows="5" placeholder="Property type, number of units, current situation, or any questions you have…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Send My Request</button>
+
+            <p class="form-note">Or reach us directly: <a href="mailto:info@cedarridgepm.com">info@cedarridgepm.com</a></p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-brand-name">Cedar Ridge Property Management</span>
+      <span class="footer-brand-tagline">Modesto's Trusted Property Management Professionals</span>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <ul class="nav-list">
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Get a Quote</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:info@cedarridgepm.com" class="footer-contact-link" aria-label="Email Cedar Ridge Property Management">&#9993; info@cedarridgepm.com</a>
+      <span class="footer-contact-area">Serving Modesto, CA &amp; surrounding areas</span>
+    </div>
+    <div class="footer-legal">
+      <p class="footer-copy">&copy; <span id="footer-year">2025</span> Cedar Ridge Property Management. All rights reserved.</p>
+      <p class="footer-disclaimer">Licensed property management services in the state of California. All information on this site is for general inquiry purposes.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
